@@ -1,0 +1,462 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Fe}{F_\varepsilon}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Approximate fixed point sets need not be retracts]{Approximate fixed point sets of nonexpansive mappings need not be
+retracts}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{47H09, 47H10, 54C15}
+\keywords{nonexpansive mapping, firmly nonexpansive mapping, approximate fixed points, retract, metric projection}
+
+\begin{abstract}
+For a nonexpansive self-map $T$ of a bounded closed convex set $C$ in a Banach space, Bruck proved that the set
+$\Fe(T)=\{x\in C:\|x-Tx\|\le\varepsilon\}$ is contractible, and it has been conjectured that it is a retract of $C$. We show
+that this fails in the Euclidean plane: for every $\varepsilon>0$ there is a firmly nonexpansive self-map of a disk for
+which $\Fe(T)$ is not locally connected, hence not a retract of the disk. On a compact interval every $\Fe(T)$ is an
+interval. For a single firmly nonexpansive self-map $T$ of a planar disk, $\Fe(T)$ can fail to be a retract for infinitely
+many values of $\varepsilon$. For such a self-map of the unit ball of $\ell^2$ it can fail for a dense set of $\varepsilon$ in
+$(0,1)$, and in a non-separable Hilbert space for every $\varepsilon$ in $(0,1)$. Finally, $\Fe(T)$ need not be convex in a
+strictly convex space, hence need not be a nonexpansive retract of $C$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $X$ be a real Banach space, $C\subseteq X$ a nonempty bounded closed convex set and $T\colon C\to C$ a nonexpansive
+mapping, that is, $\|Tx-Ty\|\le\|x-y\|$ for all $x,y\in C$. When $X$ is a Hilbert space, $T$ is firmly nonexpansive if
+$\|Tx-Ty\|^2\le\langle Tx-Ty,x-y\rangle$ for all $x,y\in C$; by the Cauchy--Schwarz inequality such a mapping is
+nonexpansive. For $\varepsilon>0$ write
+\[
+\Fe(T)=\{x\in C:\ \|x-Tx\|\le\varepsilon\}
+\]
+for the set of $\varepsilon$-approximate fixed points of $T$. This set is closed, and it is nonempty: for $t\in(0,1)$ and a
+fixed $z\in C$ the mapping $x\mapsto(1-t)z+tTx$ is a contraction of $C$, and its fixed point $x_t$ satisfies
+$\|x_t-Tx_t\|=(1-t)\|z-Tx_t\|\le(1-t)\operatorname{diam}C$, which is at most $\varepsilon$ once $t$ is close enough to $1$.
+
+Bruck \cite{Bruck91} proved that $\Fe(T)$ is contractible for every $\varepsilon>0$, as recorded in the review of
+\cite{Bruck91} in zbMATH \cite{GornickiRev}. The same review records the conjecture that $\Fe(T)$ is a retract of $C$, and
+notes that this was not known even in Hilbert space. Kirk \cite[Section~3]{Kirk09} observed that there is always a
+nonexpansive mapping of $C$ into $\Fe(T)$, and remarked that nothing assures that such a mapping is a retraction, or that a
+retraction exists. Two readings of the question are natural, with continuous and with nonexpansive retractions. We prove
+that the answer is negative for both, already for compact convex sets in the Euclidean plane. The answer depends on the
+geometry of the norm. Sine \cite{Sine89} proved that when $C$ is a bounded hyperconvex metric space, every $\Fe(T)$ is
+nonempty and hyperconvex (see also \cite[Theorem~6.4]{EK01}). Since a hyperconvex subset of a metric space is a
+nonexpansive retract of it \cite{AP56}, every $\Fe(T)$ is then a nonexpansive retract of $C$.
+
+\begin{theorem}\label{thm:main}
+Let $\varepsilon>0$ and $R>\varepsilon$, and let $C$ be the closed disk of radius $R$ about the origin in the Euclidean
+plane. There is a firmly nonexpansive mapping $T\colon C\to C$ such that $\Fe(T)$ is not locally connected. In particular
+$\Fe(T)$ is not a retract of $C$.
+\end{theorem}
+
+In words: for every $\varepsilon>0$ and every Euclidean disk of radius larger than $\varepsilon$, some firmly nonexpansive
+self-map of the disk has an $\varepsilon$-approximate fixed point set that is not a retract of the disk.
+
+The reason is local. A retract of a convex set inherits from it the property that every point has arbitrarily small
+connected neighbourhoods, while a comb, a family of segments converging to a limiting segment, does not have this property
+at the points of the limiting segment. So it suffices to produce a mapping whose approximate fixed point set contains a comb
+and is nothing else near it. The mapping is $T=I-P_K$, where $P_K$ is the metric projection onto a closed convex set $K$ whose boundary touches the disk
+of radius $\varepsilon$ exactly along a convergent sequence of directions together with its limit. The set $\Fe(T)$ is then a
+disk with a radial segment attached in each of these directions (Proposition~\ref{prop:formula}); it is star-shaped, in
+accordance with Bruck's theorem, but it is not locally connected at the points of the limiting segment. The mapping
+depends on $\varepsilon$. Placing infinitely many such configurations in one disk gives a single mapping $T$ for which
+$F_\delta(T)$ is not a retract for infinitely many $\delta$ (Proposition~\ref{prop:combs}). In Hilbert space a direct sum of
+planes gives a mapping for which this happens for a dense set of $\delta\in(0,1)$, and for every $\delta\in(0,1)$ if the
+space is not separable (Proposition~\ref{prop:sum}).
+
+In one dimension the answer is positive (Proposition~\ref{prop:line}), so the plane is the smallest setting for
+Theorem~\ref{thm:main}. For nonexpansive retractions the question has a simpler answer (Section~\ref{sec:ne}): in a strictly
+convex space a nonexpansive retract of a convex set is convex, while $\Fe(T)$ need not be convex even when $T$ is the
+complementary projection onto a half-plane. The same example shows that Proposition~3.1 of \cite{Pacurar08}, which asserts that
+$\Fe(T)$ is convex whenever $X$ is strictly convex, does not hold.
+
+\paragraph{Notation.} Norms are Euclidean, or Hilbert, except where a Banach space is named. For an angle $s$, $n_s=(\cos s,\sin s)$
+is the unit vector in direction $s$. For a nonempty closed convex set $K$ in a Hilbert space, $P_K$ is the metric projection onto
+$K$, $d(x,K)=\|x-P_Kx\|$, and the normal cone of $K$ at $y\in K$ is $\{v:\langle v,z-y\rangle\le0\text{ for all }z\in K\}$. A
+retract of $C$ is a subset $F$ for which there is a continuous $\varphi\colon C\to F$ with $\varphi|_F=\mathrm{id}$, a
+retraction; it is a nonexpansive retract if $\varphi$ can be taken nonexpansive. Appendix~\ref{app:symbols} lists the symbols and
+where each is defined.
+
+\section{The planar example}\label{sec:plane}
+
+Until Proposition~\ref{prop:combs}, which fixes its own sets, $X=\R^2$ with the Euclidean norm, $\varepsilon>0$ and $R>\varepsilon$ are fixed, and
+$C=\{x:\|x\|\le R\}$. For an angle $s$ put $n_s=(\cos s,\sin s)$. Let
+\[
+S=\{0\}\cup\{1/m:\ m=1,2,\dots\},\qquad
+K=\{x\in\R^2:\ \langle n_s,x\rangle\le\varepsilon\ \text{for all } s\in S\},
+\]
+and let $B=\{x:\|x\|\le\varepsilon\}$. The set $K$ is closed and convex, and $B\subseteq K$ since
+$\langle n_s,x\rangle\le\|x\|$. Let $P_K$ be the metric projection onto $K$ and $T=(I-P_K)|_C$.
+
+\begin{lemma}\label{lem:T}
+The mapping $T$ maps $C$ into $C$ and is firmly nonexpansive, and $x-Tx=P_Kx$ for $x\in C$.
+\end{lemma}
+
+\begin{proof}
+The identity $x-Tx=P_Kx$ is the definition of $T$. Since $0\in K$, $\|Tx\|=\|x-P_Kx\|=d(x,K)\le\|x\|$, so $T(C)\subseteq C$.
+The projection is characterised by $\langle x-P_Kx,z-P_Kx\rangle\le0$ for all $z\in K$. Taking $z=P_Ky$ here, and the same
+inequality for $y$ with $z=P_Kx$, and adding, gives $\langle a,b\rangle\ge\|b\|^2$ for $a=x-y$ and $b=P_Kx-P_Ky$. Then
+$\langle a-b,a\rangle-\|a-b\|^2=\langle a,b\rangle-\|b\|^2\ge0$, which is the firm nonexpansiveness of $I-P_K$.
+\end{proof}
+
+\begin{proposition}\label{prop:formula}
+The set $\Fe(T)$ is the disk $B$ with a radial segment attached in each direction of $S$:
+\[
+\Fe(T)=B\cup\bigcup_{s\in S}\{rn_s:\ \varepsilon\le r\le R\}.
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:T}, $x\in C$ lies in $\Fe(T)$ if and only if $\|P_Kx\|\le\varepsilon$.
+
+Let $s\in S$ and $\varepsilon\le r\le R$, and put $y=\varepsilon n_s\in B\subseteq K$. For every $z\in K$,
+$\langle rn_s-y,z-y\rangle=(r-\varepsilon)(\langle n_s,z\rangle-\varepsilon)\le0$, so $P_K(rn_s)=y$, which has norm
+$\varepsilon$. Points of $B$ lie in $K$ and are fixed by $P_K$. This proves the inclusion $\supseteq$.
+
+Conversely let $x\in C\setminus B$ with $\|P_Kx\|\le\varepsilon$, and put $y=P_Kx$. Then $x\notin K$, for otherwise $x=y$ and
+$\|x\|\le\varepsilon$; so $y$ lies on the boundary of $K$. Since every point of the interior of $B$ is an interior point of
+$K$, $\|y\|=\varepsilon$; write $y=\varepsilon n_u$. The vector $x-y$ lies in the normal cone of $K$ at $y$, which is contained
+in the normal cone of $B$ at $y$ because $B\subseteq K$ and $y\in B$; that cone is $\{tn_u:t\ge0\}$. Hence
+$x=(\varepsilon+t)n_u$ with $t>0$. It remains to show $u\in S$ (modulo $2\pi$). If not, then since $S$ is compact there is
+$\delta>0$ with $\cos(u-s)\le1-\delta$ for all $s\in S$, and for $\|z-y\|<\delta\varepsilon$ we get
+$\langle n_s,z\rangle\le\varepsilon\cos(u-s)+\|z-y\|<\varepsilon$ for all $s\in S$, so $y$ is an interior point of $K$, a
+contradiction. Thus $x=rn_u$ with $u\in S$ and $\varepsilon<r\le R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write $F=\Fe(T)$ and, for $s\in S$, $L_s=\{rn_s:\varepsilon\le r\le R\}$. Fix $r\in(\varepsilon,R]$, put $p=rn_0$ and let
+$U$ be the open disk of radius $\rho=(r-\varepsilon)/2$ about $p$. Then $U\cap B=\emptyset$, so by
+Proposition~\ref{prop:formula} $F\cap U$ is the union of the sets $A_s=L_s\cap U$, $s\in S$. For $m\ge1$ the set $A_{1/m}$ is
+closed in $F\cap U$, and so is its complement $\bigcup_{s\in S\setminus\{1/m\}}A_s$, which is the intersection of $F\cap U$
+with the closed set of points $tn_s$, $t\ge0$, $s\in S\setminus\{1/m\}$. Hence each $A_{1/m}$ is open and closed in $F\cap U$.
+
+Suppose $V\subseteq F\cap U$ is a connected set which is a neighbourhood of $p$ in $F$. Since $rn_{1/m}\to p$, $V$ contains
+a point of $A_{1/m}$ for some $m$, and $p\notin A_{1/m}$; this contradicts the connectedness of $V$, since $A_{1/m}\cap V$ is
+open and closed in $V$. So $p$ has no connected neighbourhood inside $U$, that is, $F$ is not weakly locally connected at
+$p$, and in particular $F$ is not locally connected at $p$.
+
+On the other hand, every point of a retract of $C$ has arbitrarily small connected neighbourhoods. Indeed, let $\varphi\colon C\to F$ be a retraction, $q\in F$ and $W$ a neighbourhood of
+$q$ in $F$. The set $\varphi^{-1}(W)$ is a neighbourhood of $q$ in $C$, so it contains $D=\{x\in C:\|x-q\|<\eta\}$ for some
+$\eta>0$. The set $D$ is convex, so $\varphi(D)$ is connected; it lies in $W$, and it contains $D\cap F$, a neighbourhood of
+$q$ in $F$. Taking $q=p$ and $W=F\cap U$ contradicts the previous paragraph, so $F$ is not a retract of $C$.
+\end{proof}
+
+\begin{remark}
+For $\delta<\varepsilon$ the same mapping has $F_\delta(T)=\{x:\|x\|\le\delta\}$, a retract of $C$. Since $F$ is
+star-shaped about $0$, it is contractible, as Bruck's theorem requires. Embedding the plane isometrically gives the same conclusion in any Hilbert space of dimension at least two, with $C$ a two-dimensional disk; for $C$ the
+unit ball itself see Proposition~\ref{prop:sum}.
+\end{remark}
+
+The mapping depends on $\varepsilon$. For $\delta>\varepsilon$ the argument above gives nothing: $P_K$ is continuous and
+$\|P_K(rn_0)\|=\varepsilon<\delta$, so every point $rn_0$ with $\varepsilon<r\le R$ is interior to $F_\delta(T)$ relative to $C$. We do not know whether
+$F_\delta(T)$ is a retract of $C$ for $\delta>\varepsilon$. For a single mapping, however, $F_\delta(T)$ can fail to be a
+retract for infinitely many $\delta$, already in the plane.
+
+\begin{proposition}\label{prop:combs}
+Let $C$ be the closed disk of radius $2$ about the origin in the Euclidean plane, and let $\varepsilon_k=1+16^{-k}$. There
+is a firmly nonexpansive mapping $T\colon C\to C$ such that for no $k\ge3$ is $F_{\varepsilon_k}(T)$ a retract
+of $C$.
+\end{proposition}
+
+\begin{proof}
+The idea is to place, for each $k$, a copy of the configuration of Theorem~\ref{thm:main} at level $\varepsilon_k$ around the
+direction $\theta_k$, with the directions far enough apart that near the $k$-th comb only the $k$-th family of constraints is
+active. For $k\ge3$ put $\theta_k=2^{-k}$ and $S_k=\{\theta_k\}\cup\{\theta_k+4^{-k}/m:\ m=1,2,\dots\}$, so that
+$S_k\subseteq[2^{-k},2^{-k}+4^{-k}]$, and let
+\[
+K=\{x\in\R^2:\ \langle n_t,x\rangle\le\varepsilon_j\ \text{for all } j\ge3 \text{ and } t\in S_j\},\qquad T=(I-P_K)|_C .
+\]
+The set $K$ is closed and convex and contains the closed unit disk, so the proof of Lemma~\ref{lem:T} applies: $T$ maps $C$
+into $C$, it is firmly nonexpansive, and $x-Tx=P_Kx$.
+
+Fix $k\ge3$ and put $\sigma=1-\varepsilon_k(1-4^{-k}/48)=4^{-k}/48+64^{-k}/48-16^{-k}$, which is positive because
+$16^{-k}<4^{-k}/48$ for $k\ge3$. Let
+$s\in S_k$ and $t\in S_j$ with $j\ne k$. If $j>k$ then $t\le2^{-(k+1)}+4^{-(k+1)}$ and $s\ge2^{-k}$, so
+$s-t\ge2^{-(k+1)}-4^{-(k+1)}\ge2^{-(k+2)}$; if $j<k$ then $t\ge2^{-(k-1)}$ and $s\le2^{-k}+4^{-k}$, so
+$t-s\ge2^{-k}-4^{-k}\ge2^{-(k+2)}$. All angles involved lie in $(0,1/4]$, and $\cos x\le1-x^2/3$ for $0\le x\le2$, so
+\[
+\cos(s-t)\le\cos2^{-(k+2)}\le1-4^{-k}/48,\qquad \varepsilon_k\cos(s-t)\le(1+16^{-k})(1-4^{-k}/48)=1-\sigma .
+\]
+Consequently, if $\|z-\varepsilon_kn_s\|<\sigma$ for some $s\in S_k$, then $\langle n_t,z\rangle<1<\varepsilon_j$ for every
+$t\in S_j$, $j\ne k$. In particular $\varepsilon_kn_s\in K$ for every $s\in S_k$. Let
+$K_k=\{x:\langle n_s,x\rangle\le\varepsilon_k\text{ for all }s\in S_k\}$, let $B_k$ be the closed disk of radius
+$\varepsilon_k$ about $0$, and let $N$ be the open disk of radius $\sigma$ about $\varepsilon_kn_{\theta_k}$. Then
+$K\cap N=K_k\cap N$, and $B_k\cap N\subseteq K$.
+
+For $s\in S_k$ and $\varepsilon_k\le r\le2$ the computation in the proof of Proposition~\ref{prop:formula} gives
+$P_K(rn_s)=\varepsilon_kn_s$, since $\varepsilon_kn_s\in K$ and $\langle n_s,z\rangle\le\varepsilon_k$ for $z\in K$. So the
+segments $L_s=\{rn_s:\varepsilon_k\le r\le2\}$, $s\in S_k$, lie in $F=F_{\varepsilon_k}(T)$. Now fix $r\in(\varepsilon_k,2)$
+and put $p=rn_{\theta_k}$. Since $P_K$ is continuous and $P_Kp=\varepsilon_kn_{\theta_k}$, there is an open disk $U$ about $p$,
+of radius less than $\min(r-\varepsilon_k,2-r)$, with $U\subseteq C$ and $P_K(U)\subseteq N$. Let $x\in F\cap U$ and $y=P_Kx$.
+Then $\|x\|>\varepsilon_k\ge\|y\|$, so $x\notin K$ and $y$ lies on the boundary of $K$. Points of the interior of $B_k$ that lie
+in $N$ are interior points of $K$, so $\|y\|=\varepsilon_k$; write $y=\varepsilon_kn_u$. As $B_k\cap N\subseteq K$ and $N$ is a
+neighbourhood of $y$, the normal cone of $K$ at $y$ is contained in that of $B_k$, so $x=an_u$ with $a>\varepsilon_k$. If
+$u\notin S_k$, the compactness argument in the proof of Proposition~\ref{prop:formula}, with $S_k$ in place of $S$, shows that
+$y$ is an interior point of $K_k$, hence of $K_k\cap N=K\cap N$, a contradiction. Therefore
+\[
+F\cap U=\bigcup_{s\in S_k}(L_s\cap U).
+\]
+From here the proof of Theorem~\ref{thm:main}, from the definition of the sets $A_s$ on, applies with $S_k$, $\theta_k$
+and $\theta_k+4^{-k}/m$ in place of $S$, $0$ and $1/m$, and with the displayed description of $F\cap U$ in place of
+Proposition~\ref{prop:formula}; the one property of $S\setminus\{1/m\}$ used there, compactness, holds for $S_k$ with the
+isolated point $\theta_k+4^{-k}/m$ removed. Thus the point $p$ has no connected neighbourhood in $F$ inside $U$, and $F$ is not a
+retract of $C$. Since $k\ge3$ was arbitrary, this proves the proposition.
+\end{proof}
+
+The levels $\varepsilon_k$ decrease to $1$. Replacing $T$ by $x\mapsto\lambda T(x/\lambda)$ on $\lambda C$ moves the limit
+level to any $\lambda>0$, but the construction gives no mapping of a disk for which the levels $\delta$ with $F_\delta(T)$ not a
+retract accumulate at $0$. In infinite
+dimensions one can do more.
+
+\begin{proposition}\label{prop:sum}
+Let $\Gamma$ be a nonempty set, let $(\varepsilon_\gamma)_{\gamma\in\Gamma}$ be positive numbers, and let $\mathcal H$ be the
+Hilbert direct sum of Euclidean planes $E_\gamma$, $\gamma\in\Gamma$.
+\begin{enumerate}
+\item[(a)] If $R>\varepsilon_\gamma$ for every $\gamma$ and $C$ is the closed ball of radius $R$ about $0$ in $\mathcal H$,
+there is a firmly nonexpansive mapping $T\colon C\to C$ such that for no $\gamma\in\Gamma$ is $F_{\varepsilon_\gamma}(T)$ a
+retract of $C$.
+\item[(b)] If $\Gamma$ is countable, $R_\gamma>\varepsilon_\gamma$ for every $\gamma$ and $\sum_\gamma R_\gamma^2<\infty$, the
+same holds for the compact convex set $C=\{x\in\mathcal H:\|x_\gamma\|\le R_\gamma\text{ for all }\gamma\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For each $\gamma$ let $K_\gamma\subseteq E_\gamma$ be the set $K$ defined at the beginning of Section~\ref{sec:plane}, with $\varepsilon=\varepsilon_\gamma$,
+and let $K=\{x\in\mathcal H:x_\gamma\in K_\gamma\text{ for all }\gamma\}$, a closed convex set containing $0$. Then
+$P_Kx=(P_{K_\gamma}x_\gamma)_\gamma$: this vector lies in $\mathcal H$ because $\|P_{K_\gamma}x_\gamma\|\le\|x_\gamma\|$, it lies in $K$,
+and $\|x-z\|^2=\sum_\gamma\|x_\gamma-z_\gamma\|^2$ is minimised over $z\in K$ term by term. Put $T=I-P_K$. It is firmly
+nonexpansive, and $\|(Tx)_\gamma\|=d(x_\gamma,K_\gamma)\le\|x_\gamma\|$, so $T$ maps $C$ into $C$ in both cases. Since
+$x-Tx=P_Kx$, a point $x\in C$ lies in $F_\delta(T)$ if and only if $\sum_\gamma\|P_{K_\gamma}x_\gamma\|^2\le\delta^2$.
+
+Fix $\gamma$, let $\pi_\gamma$ be the orthogonal projection of $\mathcal H$ onto $E_\gamma$, and let $D=C\cap E_\gamma$, a closed disk
+in $E_\gamma$ of radius $R$ in case (a) and $R_\gamma$ in case (b), larger than $\varepsilon_\gamma$ in both. Let
+$G=F_{\varepsilon_\gamma}(T_\gamma)$ for the mapping $T_\gamma=I-P_{K_\gamma}$ of $D$. This is the mapping of
+Lemma~\ref{lem:T} with $\varepsilon=\varepsilon_\gamma$, so, by the proof of Theorem~\ref{thm:main}, $G$ is not a
+retract of $D$. If $z\in G$, then $P_Kz$ has at most one nonzero coordinate, namely $P_{K_\gamma}z$, so $z\in F_{\varepsilon_\gamma}(T)$. If
+$y\in F_{\varepsilon_\gamma}(T)$, then $\|P_{K_\gamma}y_\gamma\|\le\|P_Ky\|\le\varepsilon_\gamma$ and $y_\gamma\in D$, so
+$\pi_\gamma y\in G$. Hence, if $\varphi$ were a retraction of $C$ onto $F_{\varepsilon_\gamma}(T)$, the restriction of
+$\pi_\gamma\circ\varphi$ to $D$ would be a retraction of $D$ onto $G$, which is impossible.
+
+In case (b) the set $C$ is closed and convex, and it is totally bounded because $\sum_\gamma R_\gamma^2<\infty$, so it is
+compact.
+\end{proof}
+
+With $\varepsilon_n=1/n$ and $R_n=2/n$ in (b) one obtains a compact convex set in $\ell^2$ and one firmly nonexpansive
+mapping $T$ of it for which no set $F_{1/n}(T)$ is a retract. With $\Gamma=\{1,2,\dots\}$, $(\varepsilon_n)$ an enumeration
+of the rational numbers in $(0,1)$ and $R=1$ in (a) one obtains a mapping of the unit ball of the separable space $\ell^2$ for
+which $F_\delta(T)$ is not a retract for a dense set of $\delta\in(0,1)$. With $\Gamma=(0,1)$, $\varepsilon_\gamma=\gamma$ and
+$R=1$ in (a) one obtains, in a non-separable Hilbert space, a mapping of the unit ball for which $F_\delta(T)$ is a retract for
+no $\delta\in(0,1)$.
+
+\begin{question}
+Is there a bounded closed convex set $C$ in a separable Hilbert space, and a nonexpansive $T\colon C\to C$, such that,
+for some nondegenerate interval $I$, no set $F_\delta(T)$ with $\delta\in I$ is a retract of $C$? Is there a nonexpansive mapping $T$
+of a compact convex set $C$ in a Euclidean space $\R^n$ such that the levels $\delta$ at which $F_\delta(T)$ is not a retract
+of $C$ accumulate at $0$?
+\end{question}
+
+\section{The line}\label{sec:line}
+
+This section shows that the plane is the lowest dimension in which Theorem~\ref{thm:main} can hold. A compact interval is a
+hyperconvex metric space, so the next proposition is a special case of the hyperconvexity of $\Fe(T)$ \cite{Sine89} together with the
+retraction theorem of Aronszajn and Panitchpakdi \cite{AP56}; we include the short
+direct proof.
+
+\begin{proposition}\label{prop:line}
+Let $C=[a,b]\subseteq\R$ and let $T\colon C\to C$ be nonexpansive. For every $\varepsilon>0$ the set $\Fe(T)$ is a nonempty
+closed interval; in particular it is a nonexpansive retract of $C$.
+\end{proposition}
+
+\begin{proof}
+Put $g(x)=x-Tx$. For $x<y$ in $C$, $g(y)-g(x)=(y-x)-(Ty-Tx)\ge0$, so $g$ is nondecreasing; it is continuous, and $g(a)\le0\le
+g(b)$ since $Ta\ge a$ and $Tb\le b$. Hence $\Fe(T)=g^{-1}([-\varepsilon,\varepsilon])$ is a nonempty closed interval $J$, and the metric projection of
+$C$ onto $J$ is a nonexpansive retraction.
+\end{proof}
+
+\section{Nonexpansive retractions and convexity}\label{sec:ne}
+
+This section answers the question for nonexpansive retractions, in any strictly convex Banach space. Such a retract of a
+convex set is convex, so it suffices to find a mapping with a nonconvex approximate fixed point set; a half-plane already
+gives one.
+
+\begin{lemma}\label{lem:convex}
+Let $X$ be strictly convex, $C\subseteq X$ convex, and let $F\subseteq C$ be a nonexpansive retract of $C$. Then $F$ is
+convex.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi\colon C\to F$ be a nonexpansive retraction, $x,y\in F$, $\lambda\in(0,1)$ and $z=\lambda x+(1-\lambda)y$. Then
+$\|\varphi z-x\|\le\|z-x\|=(1-\lambda)\|x-y\|$ and $\|\varphi z-y\|\le\lambda\|x-y\|$. Both inequalities are equalities, since
+their sum is at least $\|x-y\|$. In a strictly convex space the only point $w$ with $\|w-x\|=(1-\lambda)\|x-y\|$ and
+$\|w-y\|=\lambda\|x-y\|$ is $z$, so $z=\varphi z\in F$.
+\end{proof}
+
+\begin{example}\label{ex:halfplane}
+Let $X=\R^2$ with the Euclidean norm, $\varepsilon>0$, $C=\{x:\|x\|\le3\varepsilon\}$, $H=\{x:x_1\le\varepsilon\}$ and
+$T=(I-P_H)|_C$. As in Lemma~\ref{lem:T}, $T$ is a firmly nonexpansive self-map of $C$ with $x-Tx=P_Hx=(\min(x_1,\varepsilon),
+x_2)$. Hence
+\[
+\Fe(T)=\{x:\|x\|\le\varepsilon\}\cup\{(t,0):\varepsilon\le t\le3\varepsilon\}.
+\]
+The points $(2\varepsilon,0)$ and $(0,\varepsilon)$ lie in $\Fe(T)$, while their midpoint $(\varepsilon,\varepsilon/2)$ has
+$\|x-Tx\|=\tfrac{\sqrt5}{2}\,\varepsilon>\varepsilon$. So $\Fe(T)$ is not convex, and by Lemma~\ref{lem:convex} it is not a
+nonexpansive retract of $C$. The disk and the segment are absolute retracts meeting in the single point $(\varepsilon,0)$, so
+their union is an absolute retract (see \cite{Borsuk67}), and in particular a retract of $C$; so this example separates the two readings of the question.
+\end{example}
+
+Example~\ref{ex:halfplane} also shows that Proposition~3.1 of \cite{Pacurar08}, which states that $\Fe(T)$ is convex for
+every nonexpansive self-map $T$ of a convex subset of a strictly convex Banach space, is not correct; there, as here, $\Fe(T)$ is
+defined by $\|x-Tx\|\le\varepsilon$ \cite[Definition~3.1]{Pacurar08}. P\u{a}curar uses it to show that $\Fe(T)$ is convex, hence weakly compact, in the proof of
+the Browder--G\"ohde--Kirk theorem. Without that proposition the weak compactness of $\Fe(T)$, on which the rest of that proof rests, is not established; the theorem itself is classical. The convexity of the fixed point set of $T$ in that setting follows from the proof of
+Lemma~\ref{lem:convex} with $T$ in place of $\varphi$.
+
+\section{Summary and open questions}
+
+For nonexpansive, and even firmly nonexpansive, self-maps of a Euclidean disk, the set $\Fe(T)$ need not be a retract of the
+disk, and it need not be a nonexpansive retract even when it is a retract. On a compact interval, and more generally on a
+bounded hyperconvex space \cite{Sine89,AP56}, every nonempty $\Fe(T)$ is a nonexpansive retract. For one mapping of a disk the bad levels can be
+infinite in number, and in Hilbert space they can be dense in $(0,1)$ or, without separability, fill $(0,1)$. Three questions
+remain open: whether $F_\delta(T)$ is a retract of the disk for $\delta>\varepsilon$ in Theorem~\ref{thm:main}, and the two
+parts of the Question in Section~\ref{sec:plane}, on an interval of bad levels in separable Hilbert space and on bad levels
+accumulating at $0$ in $\R^n$.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo}
+and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents
+record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and
+audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math
+Brain repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 a Codex agent (OpenAI), working through a catalogue of open questions in metric fixed point theory,
+proposed the planar example behind Theorem~\ref{thm:main} with a proof; its notes were recorded in the shared memory
+described above. Claude Opus~5.5 agents (Anthropic), working in Claude Code, checked that proof in two independent
+readings, compared the result with the literature, added Propositions~\ref{prop:combs} and~\ref{prop:sum} and
+Example~\ref{ex:halfplane} with their proofs, and wrote the paper. Further independent Claude sessions then read the
+manuscript as referees. No computer calculation or formal proof assistant was used. The author directed the work and is
+responsible for the content of the paper and for decisions concerning its dissemination.
+
+The following are due to others and are used, not reproved: the contractibility of $\Fe(T)$ and the question whether it is
+a retract of $C$ (Bruck \cite{Bruck91}, as recorded in \cite{GornickiRev}); the hyperconvexity of $\Fe(T)$ on a bounded
+hyperconvex space (Sine \cite{Sine89}); the retraction theorem for hyperconvex spaces (Aronszajn and Panitchpakdi
+\cite{AP56}); and the union theorem for absolute retracts \cite{Borsuk67}. New here are Theorem~\ref{thm:main},
+Propositions~\ref{prop:combs} and~\ref{prop:sum}, Example~\ref{ex:halfplane}, and the observation that Proposition~3.1
+of \cite{Pacurar08} does not hold.
+
+\section*{Data availability}
+No data or code were generated or analysed in this work.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+{\small
+\begin{tabular}{@{}lp{0.46\textwidth}p{0.27\textwidth}@{}}
+\toprule
+Symbol & Meaning & Where defined\\
+\midrule
+$X$ & a real Banach space; $\R^2$ or a Hilbert space from Section~\ref{sec:plane} on & Section~\ref{sec:intro}\\
+$T$, $I$ & the nonexpansive mapping, the identity & Section~\ref{sec:intro}\\
+$x$, $y$, $z$ & points of $C$ & Section~\ref{sec:intro}\\
+$\varepsilon$, $\delta$ & tolerance levels, $\varepsilon,\delta>0$ & Section~\ref{sec:intro}\\
+$\Fe(T)$, $F_\delta(T)$ & the set $\{x\in C:\|x-Tx\|\le\varepsilon\}$, resp.\ with $\delta$ & Section~\ref{sec:intro}\\
+$C$ & the domain of $T$: a disk, a ball or an interval & Sections~\ref{sec:intro}--\ref{sec:ne}\\
+$R$, $R_\gamma$ & radii of the domains & Theorem~\ref{thm:main};\newline Proposition~\ref{prop:sum}\\
+$n_s$ & the unit vector $(\cos s,\sin s)$ & Section~\ref{sec:intro}\\
+$P_K$, $d(x,K)$ & metric projection onto $K$, distance to $K$ & Section~\ref{sec:intro}\\
+$K$ & the closed convex set with $T=I-P_K$ & Sections~\ref{sec:intro}, \ref{sec:plane}\\
+$S$, $B$ & directions, disk of radius $\varepsilon$ & Section~\ref{sec:plane}\\
+$F$ & shorthand for $\Fe(T)$, resp.\ $F_{\varepsilon_k}(T)$ & proofs of Theorem~\ref{thm:main} and Proposition~\ref{prop:combs}\\
+$a$, $b$ & the vectors $x-y$ and $P_Kx-P_Ky$ & proof of Lemma~\ref{lem:T}\\
+$r$, $u$ & a radius, an angle with $y=\varepsilon n_u$ & proof of Proposition~\ref{prop:formula}\\
+$L_s$, $A_s$ & radial segments and their parts in $U$ & proof of Theorem~\ref{thm:main}\\
+$p$, $U$, $V$, $W$, $D$ & a point of the limiting segment, neighbourhoods & proof of Theorem~\ref{thm:main}\\
+$q$, $\eta$ & a point of a retract and a radius about it & proof of Theorem~\ref{thm:main}\\
+$\varphi$ & a retraction & proof of Theorem~\ref{thm:main}\\
+$\varepsilon_k$, $\theta_k$, $S_k$ & levels $1+16^{-k}$, directions $2^{-k}$, angle sets & Proposition~\ref{prop:combs}\\
+$\sigma$, $K_k$, $B_k$, $N$ & margin, $k$-th constraint set, disk, neighbourhood & proof of Proposition~\ref{prop:combs}\\
+$\lambda$ & a scaling factor after Proposition~\ref{prop:combs}; a convex weight in Lemma~\ref{lem:convex} & Sections~\ref{sec:plane}, \ref{sec:ne}\\
+$\Gamma$, $\gamma$ & an index set and its elements & Proposition~\ref{prop:sum}\\
+$\mathcal H$, $E_\gamma$, $\pi_\gamma$ & Hilbert direct sum, its planes, projection onto $E_\gamma$ & Proposition~\ref{prop:sum}\\
+$K_\gamma$, $T_\gamma$, $G$ & the planar data in $E_\gamma$ and $F_{\varepsilon_\gamma}(T_\gamma)$ & proof of Proposition~\ref{prop:sum}\\
+$g$ & the function $x-Tx$ on an interval & proof of Proposition~\ref{prop:line}\\
+$w$ & the point of the segment $[x,y]$ at given distances from $x$ and $y$ & proof of Lemma~\ref{lem:convex}\\
+$H$ & the half-plane $\{x_1\le\varepsilon\}$ & Example~\ref{ex:halfplane}\\
+\bottomrule
+\end{tabular}}
+
+
+\begin{thebibliography}{9}
+
+\bibitem{AP56}
+N.~Aronszajn and P.~Panitchpakdi, \emph{Extension of uniformly continuous transformations and hyperconvex metric spaces},
+Pacific J. Math. \textbf{6} (1956), no.~3, 405--439.
+
+\bibitem{Borsuk67}
+K.~Borsuk, \emph{Theory of Retracts}, Monografie Matematyczne \textbf{44}, PWN, Warsaw, 1967.
+
+\bibitem{Bruck91}
+R.~E. Bruck, \emph{Structure of the approximate fixed-points sets of nonexpansive mappings in general Banach spaces}, in:
+Fixed Point Theory and Applications (Marseille-Luminy, 1989), Pitman Res. Notes Math. Ser. \textbf{252}, Longman, Harlow, 1991,
+pp.~91--96.
+
+\bibitem{EK01}
+R.~Esp\'{\i}nola and M.~A. Khamsi, \emph{Introduction to hyperconvex spaces}, in: Handbook of Metric Fixed Point Theory,
+Kluwer Academic Publishers, Dordrecht, 2001, pp.~391--435.
+
+\bibitem{GornickiRev}
+J.~G\'ornicki, review of \cite{Bruck91}, zbMATH Zbl 0753.47023, \url{https://zbmath.org/?q=an:0753.47023}.
+
+\bibitem{Kirk09}
+W.~A. Kirk, \emph{Approximate fixed points of nonexpansive maps}, Fixed Point Theory \textbf{10} (2009), no.~2, 275--288.
+
+\bibitem{Pacurar08}
+M.~P\u{a}curar, \emph{An approximate fixed point proof of the Browder-G\"ohde-Kirk fixed point theorem}, Creat. Math. Inform.
+\textbf{17} (2008), no.~1, 43--47.
+
+\bibitem{Sine89}
+R.~Sine, \emph{Hyperconvexity and approximate fixed points}, Nonlinear Anal. \textbf{13} (1989), no.~7, 863--869.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+
+\end{document}
