@@ -3,7 +3,7 @@
 Yitzchak Shmalo, Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
 Engineering, The Hebrew University of Jerusalem.
 
-Source and PDF of the paper of the same title.
+Source and PDF of the paper of the same title. DOI: [10.5281/zenodo.24763560](https://doi.org/10.5281/zenodo.24763560).
 
 For a nonexpansive self-map T of a bounded closed convex set C in a Banach space, Bruck proved that the set
 F_eps(T) = {x in C : ||x - Tx|| <= eps} is contractible, and it has been conjectured that it is a retract of C. The paper
